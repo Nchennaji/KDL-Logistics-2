@@ -1,0 +1,8 @@
+{
+  "name": "Remix: KDL Logistics",
+  "description": "Logistics and errand service company based in Kinshasa delivering reliable, fast, and trustworthy services.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
