@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, Settings } from "lucide-react";
+import { Menu, X, Settings, Truck } from "lucide-react";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -34,8 +34,18 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center">
           <div className="flex items-center">
-            <Link to="/" className="text-2xl font-bold tracking-tighter">
-              KDL Logistics
+            <Link to="/" className="flex items-center space-x-2 group">
+              <div className="bg-brand-orange text-white p-2 rounded-lg shadow-sm group-hover:scale-105 transition-transform">
+                <Truck className="w-6 h-6 md:w-7 md:h-7" />
+              </div>
+              <div className="flex flex-col justify-center">
+                <span className="text-xl md:text-2xl font-bold tracking-tight leading-none group-hover:text-brand-orange transition-colors">
+                  KDL Logistics
+                </span>
+                <span className="text-[10px] md:text-xs font-semibold tracking-wider uppercase opacity-80 mt-0.5">
+                  Kinshasa Delivery Link
+                </span>
+              </div>
             </Link>
           </div>
           <div className="hidden md:flex items-center space-x-8">

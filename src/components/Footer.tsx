@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Facebook, Twitter, Instagram, Linkedin, MapPin, Phone, Mail, Clock } from "lucide-react";
+import { Facebook, Twitter, Instagram, Linkedin, MapPin, Phone, Mail, Clock, Truck } from "lucide-react";
 import { useSiteData } from "./DataProvider";
 
 export default function Footer() {
@@ -12,7 +12,17 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           <div>
-            <h3 className="text-2xl font-bold mb-4">KDL Logistics</h3>
+            <div className="flex items-center space-x-2 mb-4 group">
+              <div className="bg-brand-orange text-white p-2 rounded-lg">
+                <Truck className="w-7 h-7" />
+              </div>
+              <div className="flex flex-col justify-center text-left">
+                <span className="text-2xl font-bold leading-none">KDL Logistics</span>
+                <span className="text-xs font-semibold text-brand-orange tracking-wider uppercase mt-1">
+                  Kinshasa Delivery Link
+                </span>
+              </div>
+            </div>
             <p className="text-gray-300 mb-6 leading-relaxed">
               Fast, trusted delivery and errand services across Kinshasa. Helping individuals and businesses save time.
             </p>
