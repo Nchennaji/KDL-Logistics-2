@@ -9,21 +9,11 @@ export default function AdminLogin() {
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    try {
-      const res = await fetch("/api/admin/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ password })
-      });
-      const data = await res.json();
-      if (res.ok && data.success) {
-        localStorage.setItem("adminToken", data.token);
-        navigate("/admin/dashboard");
-      } else {
-        setError(data.error || "Login failed");
-      }
-    } catch {
-      setError("Server error");
+    if (password === "kdl123#") {
+      localStorage.setItem("adminToken", "kdl123#");
+      navigate("/admin/dashboard");
+    } else {
+      setError("Invalid password");
     }
   };
 

@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
 import { Home, Settings, LogOut, Save, MessageSquare, LayoutDashboard, Truck, Edit3 } from "lucide-react";
+import { supabase } from "../../lib/supabase";
+import { getSiteData } from "../../lib/api";
 
 export default function AdminDashboard() {
   const [data, setData] = useState<any>(null);
@@ -21,16 +23,8 @@ export default function AdminDashboard() {
 
   const fetchData = async () => {
     try {
-      const res = await fetch("/api/admin/data", {
-        headers: { "Authorization": token || "" }
-      });
-      if (res.ok) {
-        const d = await res.json();
-        setData(d);
-      } else {
-        localStorage.removeItem("adminToken");
-        navigate("/admin");
-      }
+      const d = await getSiteData(true);
+      setData(d);
     } catch (e) {
       console.error(e);
     } finally {
@@ -41,18 +35,34 @@ export default function AdminDashboard() {
   const handleSave = async () => {
     setSaving(true);
     try {
-      const res = await fetch("/api/admin/data", {
-        method: "PUT",
-        headers: { 
-          "Authorization": token || "",
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify(data)
-      });
-      if (res.ok) {
-        alert("Data saved successfully!");
+      if (data.websiteText) {
+        await supabase.from('website_text').update({
+          hero_title: data.websiteText.heroTitle,
+          hero_subtitle: data.websiteText.heroSubtitle,
+          about_mission: data.websiteText.aboutMission,
+          about_description: data.websiteText.aboutDescription
+        }).eq('id', 1);
       }
-    } catch {
+      if (data.contact) {
+        await supabase.from('contact_info').update({
+          whatsapp: data.contact.whatsapp,
+          email: data.contact.email,
+          phone: data.contact.phone,
+          address: data.contact.address,
+          hours: data.contact.hours
+        }).eq('id', 1);
+      }
+      if (data.services && Array.isArray(data.services)) {
+        for (const svc of data.services) {
+          await supabase.from('services').update({
+            title: svc.title,
+            description: svc.description
+          }).eq('id', svc.id);
+        }
+      }
+      alert("Data saved successfully!");
+    } catch (e) {
+      console.error(e);
       alert("Error saving data");
     } finally {
       setSaving(false);

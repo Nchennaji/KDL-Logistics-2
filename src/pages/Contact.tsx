@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useSiteData } from "../components/DataProvider";
 import { Mail, Phone, MapPin, Send, MessageCircle, Clock } from "lucide-react";
+import { supabase } from "../lib/supabase";
 
 export default function Contact() {
   const { data } = useSiteData();
@@ -13,15 +14,17 @@ export default function Contact() {
     e.preventDefault();
     setStatus("submitting");
     try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData)
-      });
-      if (response.ok) {
+      const { error } = await supabase.from('service_requests').insert([{
+        name: formData.name || "Unknown",
+        phone: formData.phone || "Unknown",
+        message: formData.message || "No details provided",
+        source: "Contact Page",
+      }]);
+      if (!error) {
         setStatus("success");
-         setFormData({ name: "", phone: "", message: "" });
+        setFormData({ name: "", phone: "", message: "" });
       } else {
+        console.error(error);
         setStatus("error");
       }
     } catch {

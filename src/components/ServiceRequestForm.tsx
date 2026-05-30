@@ -1,6 +1,7 @@
 import React, { useState, useRef } from "react";
 import { Service } from "../types";
 import { Send, UploadCloud, MessageCircle, AlertCircle } from "lucide-react";
+import { supabase } from "../lib/supabase";
 
 interface ServiceRequestFormProps {
   service: Service;
@@ -23,21 +24,22 @@ export default function ServiceRequestForm({ service, whatsappNum }: ServiceRequ
     data.source = "Service Form";
 
     try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-           name: data.fullName,
-           phone: data.phone,
-           message: `Service: ${service.title}\nUrgency: ${data.urgency}\nPickup: ${data.pickup}\nDelivery: ${data.delivery}\nDetails: ${data.description}\n` + 
-                    `Options: ${JSON.stringify(data)}`
-        }) // simple mapping for the existing API
-      });
+      const { error } = await supabase.from('service_requests').insert([{
+        name: data.fullName || "Unknown",
+        phone: data.phone || "Unknown",
+        whatsapp: data.whatsapp || null,
+        email: data.email || null,
+        message: `Service: ${service.title}\nUrgency: ${data.urgency}\nPickup: ${data.pickup}\nDelivery: ${data.delivery}\nDetails: ${data.description}\n` + 
+                 `Options: ${JSON.stringify(data)}`,
+        source: data.source || "Service Form",
+        requested_service: data.requestedService || null
+      }]);
 
-      if (response.ok) {
+      if (!error) {
         setStatus("success");
         if (formRef.current) formRef.current.reset();
       } else {
+        console.error(error);
         setStatus("error");
       }
     } catch {
