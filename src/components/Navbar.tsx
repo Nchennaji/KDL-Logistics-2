@@ -35,15 +35,12 @@ export default function Navbar() {
         <div className="flex justify-between items-center">
           <div className="flex items-center">
             <Link to="/" className="flex items-center space-x-2 group">
-              <div className="bg-brand-orange text-white p-2 rounded-lg shadow-sm group-hover:scale-105 transition-transform">
-                <Truck className="w-6 h-6 md:w-7 md:h-7" />
+              <div className="w-10 h-10 md:w-12 md:h-12 overflow-hidden rounded shadow-sm group-hover:scale-105 transition-transform bg-white flex items-center justify-center p-1">
+                <img src="/src/assets/images/kin_express_logo_1780840417118.png" alt="KIN Express Logistics Logo" className="w-full h-full object-contain" />
               </div>
               <div className="flex flex-col justify-center">
-                <span className="text-xl md:text-2xl font-bold tracking-tight leading-none group-hover:text-brand-orange transition-colors">
-                  KDL Logistics
-                </span>
-                <span className="text-[10px] md:text-xs font-semibold tracking-wider uppercase opacity-80 mt-0.5">
-                  Kinshasa Delivery Link
+                <span className="text-lg md:text-xl font-bold tracking-tight leading-none group-hover:text-brand-orange transition-colors">
+                  KIN Express Logistics
                 </span>
               </div>
             </Link>

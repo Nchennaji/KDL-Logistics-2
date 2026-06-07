@@ -1,7 +1,7 @@
 import { useSiteData } from "../components/DataProvider";
 import { Link } from "react-router-dom";
 import { Shield, Target, Users, ArrowRight } from "lucide-react";
-import heroImg from "../assets/images/kdl_branded_rider_1780073348612.png";
+import heroImg from "../assets/images/kin_express_rider_1780840431895.png";
 
 export default function About() {
   const { data } = useSiteData();
@@ -14,7 +14,7 @@ export default function About() {
       {/* Hero Section Page */}
       <div className="bg-brand-blue text-white py-16 mb-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-           <h1 className="text-4xl md:text-5xl font-bold mb-4">About KDL Logistics</h1>
+           <h1 className="text-4xl md:text-5xl font-bold mb-4">About KIN Express Logistics</h1>
            <p className="text-xl text-gray-300 max-w-2xl">Understanding our mission to simplify deliveries and errands in Kinshasa.</p>
         </div>
       </div>
@@ -41,7 +41,7 @@ export default function About() {
           </div>
           
           <div className="relative rounded-3xl overflow-hidden shadow-2xl h-[500px]">
-            <img src={heroImg} alt="KDL Logistics Professional" className="w-full h-full object-cover" />
+            <img src={heroImg} alt="KIN Express Logistics Professional" className="w-full h-full object-cover" />
              <div className="absolute inset-0 bg-brand-blue/20 mix-blend-multiply"></div>
           </div>
         </div>

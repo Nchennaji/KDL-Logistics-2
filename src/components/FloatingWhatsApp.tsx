@@ -3,8 +3,8 @@ import { useSiteData } from "./DataProvider";
 
 export default function FloatingWhatsApp() {
   const { data } = useSiteData();
-  const whatsappNum = data?.contact.whatsapp.replace(/[^0-9]/g, '') || "2347081621263";
-  const message = "Hello KDL Logistics, I would like to make an inquiry.";
+  const whatsappNum = data?.contact.whatsapp.replace(/[^0-9]/g, '') || "243897314493";
+  const message = "Hello KIN Express Logistics, I would like to make an inquiry.";
   const url = `https://wa.me/${whatsappNum}?text=${encodeURIComponent(message)}`;
 
   return (

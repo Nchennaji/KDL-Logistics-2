@@ -81,7 +81,7 @@ export default function AdminDashboard() {
       {/* Sidebar */}
       <div className="w-64 bg-brand-blue text-white flex flex-col hidden md:flex">
          <div className="p-6">
-            <h2 className="text-2xl font-bold">KDL Admin</h2>
+            <h2 className="text-2xl font-bold">KIN Express Admin</h2>
          </div>
          <nav className="flex-1 px-4 space-y-2 mt-4">
             <button onClick={() => setActiveTab("overview")} className={`w-full flex items-center px-4 py-3 rounded-xl transition-colors ${activeTab === "overview" ? "bg-white/10" : "hover:bg-white/5"}`}>

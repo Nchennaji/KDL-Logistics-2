@@ -5,7 +5,7 @@ export const defaultData = {
     heroTitle: "Fast & Trusted Delivery Services in Kinshasa",
     heroSubtitle: "Helping busy locals, expatriates, and newcomers with reliable delivery, errands, shopping assistance, and business support services.",
     aboutMission: "To provide fast, reliable, and convenient logistics and errand services across Kinshasa.",
-    aboutDescription: "KDL Logistics solves the challenging traffic and navigation hurdles of Kinshasa by providing a reliable motorcycle delivery system designed for speed and trust.",
+    aboutDescription: "KIN Express Logistics solves the challenging traffic and navigation hurdles of Kinshasa by providing a reliable motorcycle delivery system designed for speed and trust.",
   },
   services: [
     { id: "1", icon: "box", title: "Delivery Services", description: "Fast and secure package and document delivery across Kinshasa.", subServices: ["Package Delivery", "Document Delivery", "Same-Day Delivery", "Express Delivery", "Business Deliveries", "Parcel Pickup & Drop-off"] },
@@ -21,7 +21,7 @@ export const defaultData = {
     { id: "3", title: "Waiting Charges", price: "Based on duration" }
   ],
   testimonials: [
-    { id: "1", text: "Incredibly fast and professional! Highly recommend KDL.", author: "Marie K." },
+    { id: "1", text: "Incredibly fast and professional! Highly recommend KIN Express.", author: "Marie K." },
     { id: "2", text: "They helped me settle in Kinshasa with ease.", author: "John D." },
     { id: "3", text: "Trustworthy riders and excellent communication.", author: "Sophie L." }
   ],
@@ -33,9 +33,9 @@ export const defaultData = {
     { id: "5", question: "How fast is delivery?", answer: "Normal delivery is within 2-4 hours. Express is under 1 hour." }
   ],
   contact: {
-    whatsapp: "+2347081621263",
-    email: "info@kdllogistics.com",
-    phone: "+234 708 162 1263",
+    whatsapp: "+243897314493",
+    email: "info@kinexpresslogistics.com",
+    phone: "+243 897 314 493",
     address: "Kinshasa, DRC",
     hours: "Mon - Sat: 8:00 AM - 6:00 PM"
   },

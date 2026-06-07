@@ -13,23 +13,30 @@ export default function Contact() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatus("submitting");
+
+    const messageText = `*New Contact Form Message*\n\n` +
+      `*Name:* ${formData.name}\n` +
+      `*Phone:* ${formData.phone}\n` +
+      `*Details:* ${formData.message}`;
+
     try {
-      const { error } = await supabase.from('service_requests').insert([{
+      await supabase.from('service_requests').insert([{
         name: formData.name || "Unknown",
         phone: formData.phone || "Unknown",
         message: formData.message || "No details provided",
         source: "Contact Page",
       }]);
-      if (!error) {
-        setStatus("success");
-        setFormData({ name: "", phone: "", message: "" });
-      } else {
-        console.error(error);
-        setStatus("error");
-      }
-    } catch {
-      setStatus("error");
+    } catch (err) {
+      console.error(err);
     }
+    
+    setStatus("success");
+    setFormData({ name: "", phone: "", message: "" });
+    
+    // Open WhatsApp
+    const whatsappNum = data.contact.whatsapp.replace(/[^0-9]/g, '') || "243897314493";
+    const whatsappUrl = `https://wa.me/${whatsappNum}?text=${encodeURIComponent(messageText)}`;
+    window.open(whatsappUrl, '_blank');
   };
 
   return (

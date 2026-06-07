@@ -23,8 +23,19 @@ export default function ServiceRequestForm({ service, whatsappNum }: ServiceRequ
     data.requestedService = service.title;
     data.source = "Service Form";
 
+    const messageText = `*New Service Request*\n\n` +
+      `*Service:* ${service.title}\n` +
+      `*Name:* ${data.fullName}\n` +
+      `*Phone:* ${data.phone}\n` +
+      `*Pickup:* ${data.pickup}\n` +
+      `*Delivery:* ${data.delivery}\n` +
+      `*Date:* ${data.date}\n` +
+      `*Urgency:* ${data.urgency}\n` +
+      (data.packageValue ? `*Package Value:* $${data.packageValue}\n` : '') +
+      `*Details:* ${data.description}`;
+
     try {
-      const { error } = await supabase.from('service_requests').insert([{
+      await supabase.from('service_requests').insert([{
         name: data.fullName || "Unknown",
         phone: data.phone || "Unknown",
         whatsapp: data.whatsapp || null,
@@ -34,17 +45,15 @@ export default function ServiceRequestForm({ service, whatsappNum }: ServiceRequ
         source: data.source || "Service Form",
         requested_service: data.requestedService || null
       }]);
-
-      if (!error) {
-        setStatus("success");
-        if (formRef.current) formRef.current.reset();
-      } else {
-        console.error(error);
-        setStatus("error");
-      }
-    } catch {
-      setStatus("error");
+    } catch (err) {
+      console.error(err);
     }
+    
+    const whatsappUrl = `https://wa.me/${whatsappNum}?text=${encodeURIComponent(messageText)}`;
+    window.open(whatsappUrl, '_blank');
+
+    setStatus("success");
+    if (formRef.current) formRef.current.reset();
   };
 
   const getCustomFields = () => {
@@ -181,7 +190,7 @@ export default function ServiceRequestForm({ service, whatsappNum }: ServiceRequ
         </div>
         <h3 className="text-2xl font-bold text-gray-900 mb-4">Request Sent Successfully!</h3>
         <p className="text-gray-600 text-lg mb-8">
-          Thank you for choosing KDL Logistics. We have received your request and will process it immediately. Our team will contact you shortly.
+          Thank you for choosing KIN Express Logistics. We have received your request and will process it immediately. Our team will contact you shortly.
         </p>
         <div className="flex flex-col sm:flex-row justify-center gap-4">
           <button 
@@ -279,7 +288,7 @@ export default function ServiceRequestForm({ service, whatsappNum }: ServiceRequ
              <textarea name="description" rows={4} required className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-brand-blue outline-none text-lg resize-none" placeholder="Provide any extra context, instructions, or details here..."></textarea>
            </div>
            
-           <div className="grid md:grid-cols-2 gap-6">
+           <div className="grid md:grid-cols-3 gap-6">
               <div>
                  <label className="block text-sm font-semibold text-gray-700 mb-2">Urgency Level <span className="text-red-500">*</span></label>
                  <select name="urgency" className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-brand-blue outline-none text-lg font-medium">
@@ -287,6 +296,10 @@ export default function ServiceRequestForm({ service, whatsappNum }: ServiceRequ
                     <option value="Express">Express Delivery (Under 1 hour)</option>
                     <option value="Emergency">Emergency / Immediate Dispatch</option>
                  </select>
+              </div>
+              <div>
+                 <label className="block text-sm font-semibold text-gray-700 mb-2">Value of Package ($)</label>
+                 <input name="packageValue" type="number" className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-brand-blue outline-none text-lg font-medium" placeholder="Value in $" />
               </div>
               <div>
                  <label className="block text-sm font-semibold text-gray-700 mb-2">Upload Image / Document (Optional)</label>

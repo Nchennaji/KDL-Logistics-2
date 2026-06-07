@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { useSiteData } from "../components/DataProvider";
 import { CheckCircle, ShieldCheck, MapPin, Zap, ArrowRight, Package, ShoppingCart, Briefcase, Clipboard, Utensils, CreditCard } from "lucide-react";
-import heroImg from "../assets/images/kdl_branded_rider_1780073348612.png";
+import heroImg from "../assets/images/kin_express_rider_1780840431895.png";
 import { Service } from "../types";
 
 const getIconComponent = (iconName: string) => {
@@ -38,7 +38,7 @@ export default function Home() {
       {/* 1. HERO SECTION */}
       <section className="relative h-screen min-h-[600px] flex items-center">
         <div className="absolute inset-0">
-          <img src={heroImg} alt="KDL Logistics Delivery Rider" className="w-full h-full object-cover" />
+          <img src={heroImg} alt="KIN Express Logistics Delivery Rider" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-brand-blue/75 md:bg-brand-blue/60 mix-blend-multiply"></div>
         </div>
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
@@ -140,7 +140,7 @@ export default function Home() {
               </div>
             </div>
             <div className="w-full lg:w-1/2">
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">Why Choose KDL Logistics?</h2>
+              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">Why Choose KIN Express Logistics?</h2>
               <div className="w-20 h-1 bg-brand-orange mb-8"></div>
               
               <ul className="space-y-6">

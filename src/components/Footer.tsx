@@ -13,14 +13,11 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           <div>
             <div className="flex items-center space-x-2 mb-4 group">
-              <div className="bg-brand-orange text-white p-2 rounded-lg">
-                <Truck className="w-7 h-7" />
+              <div className="w-12 h-12 bg-white rounded flex items-center justify-center overflow-hidden p-1">
+                <img src="/src/assets/images/kin_express_logo_1780840417118.png" alt="KIN Express Logistics Logo" className="w-full h-full object-contain" />
               </div>
               <div className="flex flex-col justify-center text-left">
-                <span className="text-2xl font-bold leading-none">KDL Logistics</span>
-                <span className="text-xs font-semibold text-brand-orange tracking-wider uppercase mt-1">
-                  Kinshasa Delivery Link
-                </span>
+                <span className="text-xl font-bold leading-none">KIN Express Logistics</span>
               </div>
             </div>
             <p className="text-gray-300 mb-6 leading-relaxed">
@@ -72,7 +69,7 @@ export default function Footer() {
               </li>
               <li className="flex items-center">
                 <Mail className="w-5 h-5 text-brand-orange mr-3 shrink-0" />
-                <span className="text-gray-300">{contact?.email || 'info@kdllogistics.com'}</span>
+                <span className="text-gray-300">{contact?.email || 'info@kinexpresslogistics.com'}</span>
               </li>
             </ul>
           </div>
@@ -93,7 +90,7 @@ export default function Footer() {
         
         <div className="border-t border-gray-700 mt-12 pt-8 text-center md:flex md:justify-between md:text-left">
           <p className="text-gray-400 text-sm">
-            &copy; {currentYear} KDL Logistics. All Rights Reserved.
+            &copy; {currentYear} KIN Express Logistics. All Rights Reserved.
           </p>
           <div className="mt-4 md:mt-0 space-x-4 text-sm text-gray-400">
             <Link to="#" className="hover:text-white">Privacy Policy</Link>
