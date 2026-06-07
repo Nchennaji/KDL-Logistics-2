@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, Settings, Truck } from "lucide-react";
+import logoImg from "../assets/images/kin_express_logo_1780840417118.png";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -36,7 +37,7 @@ export default function Navbar() {
           <div className="flex items-center">
             <Link to="/" className="flex items-center space-x-2 group">
               <div className="w-10 h-10 md:w-12 md:h-12 overflow-hidden rounded shadow-sm group-hover:scale-105 transition-transform bg-white flex items-center justify-center p-1">
-                <img src="/src/assets/images/kin_express_logo_1780840417118.png" alt="KIN Express Logistics Logo" className="w-full h-full object-contain" />
+                <img src={logoImg} alt="KIN Express Logistics Logo" className="w-full h-full object-contain" />
               </div>
               <div className="flex flex-col justify-center">
                 <span className="text-lg md:text-xl font-bold tracking-tight leading-none group-hover:text-brand-orange transition-colors">

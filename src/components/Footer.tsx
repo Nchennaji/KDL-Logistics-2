@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Facebook, Twitter, Instagram, Linkedin, MapPin, Phone, Mail, Clock, Truck } from "lucide-react";
 import { useSiteData } from "./DataProvider";
+import logoImg from "../assets/images/kin_express_logo_1780840417118.png";
 
 export default function Footer() {
   const { data } = useSiteData();
@@ -14,7 +15,7 @@ export default function Footer() {
           <div>
             <div className="flex items-center space-x-2 mb-4 group">
               <div className="w-12 h-12 bg-white rounded flex items-center justify-center overflow-hidden p-1">
-                <img src="/src/assets/images/kin_express_logo_1780840417118.png" alt="KIN Express Logistics Logo" className="w-full h-full object-contain" />
+                <img src={logoImg} alt="KIN Express Logistics Logo" className="w-full h-full object-contain" />
               </div>
               <div className="flex flex-col justify-center text-left">
                 <span className="text-xl font-bold leading-none">KIN Express Logistics</span>
